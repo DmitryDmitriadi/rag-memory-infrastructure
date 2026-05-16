@@ -1,12 +1,10 @@
 # RAG Memory Infrastructure
 
-An AI engineering case study on a retrieval and memory layer for a live conversational AI consultant — a real-time avatar that must answer visitor questions with grounded product knowledge, recognise objections it has seen before, remember the current conversation, and stay under a sub-second per-turn latency budget. Combines hybrid retrieval (BM25 + vector), structured memory layers with distinct write policies, per-locale knowledge isolation, source-attributed responses, and an objection-memory layer that captures what worked (and what didn't) across sessions.
+> Retrieval and memory for live conversational AI — five layers with distinct write policies, hybrid BM25 + vector at sub-100 ms p95, source-attributed responses the avatar cites naturally.
 
 ## Overview
 
-The retrieval and memory layer sits underneath the [multi-agent consultant platform](https://github.com/DmitryDmitriadi/multi-agent-workflow-platform). Every visitor turn produces a retrieval request that must return scored, source-tagged results in tens of milliseconds, because the orchestrator + reviewer + LLM call still have to fit inside the end-to-end latency budget before the avatar starts speaking.
-
-It was designed around three observations: (1) a single flat vector store doesn't capture the difference between persona facts, product knowledge, in-session context, and cross-session learnings; (2) live conversation can't afford the latency of a heavy reranker on every turn; (3) a conversational AI that cites sources naturally is judged dramatically more trustworthy than one that "just knows" — and a memory architecture has to enable that, not fight it.
+The retrieval and memory layer sits underneath the [multi-agent consultant platform](https://github.com/DmitryDmitriadi/multi-agent-workflow-platform). Every visitor turn produces a retrieval request that must return scored, source-tagged results in tens of milliseconds — the orchestrator + reviewer + LLM call still have to fit inside the per-turn latency budget before the avatar starts speaking. Three constraints shape the design: a single flat vector store can't capture the difference between persona facts, product knowledge, in-session context, and cross-session learnings; live conversation can't afford the latency of a heavy reranker on every turn; a consultant that cites sources naturally is judged dramatically more trustworthy than one that "just knows" — the memory architecture has to enable that, not fight it.
 
 ## Problem
 
@@ -128,6 +126,6 @@ End-to-end design and implementation: memory-layer schemas with distinct write p
 - [docs/technical-decisions.md](docs/technical-decisions.md) — ADRs for the non-obvious choices (hybrid retrieval, layer split, source attribution, objection memory)
 - [docs/security.md](docs/security.md) — visitor PII handling, tenant isolation, prompt-injection-from-retrieved-content
 
-## Source Code Notice
+---
 
-Source code is private due to security and confidentiality reasons. This repository contains a technical case study, architecture overview, and selected implementation notes.
+Architecture, technical decisions, and trade-offs documented publicly. Implementation is private under NDA.
